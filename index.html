@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Saludable y Balanceado - Visual</title>
+    <style>
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Grid de Comidas principales */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        /* Tarjetas de Comida */
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden; /* Importante para que la imagen siga los bordes redondeados */
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            border-top: 5px solid #4CAF50;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Contenedor de Imagen */
+        .card-image-container {
+            width: 100%;
+            height: 200px; /* Altura fija para consistencia */
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eee; /* Fondo si la imagen no carga */
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Escala la imagen para cubrir el contenedor */
+            object-position: center; /* Centra la imagen */
+        }
+
+        /* Variación de color para colaciones */
+        .card.colacion {
+            border-top-color: #FF9800;
+        }
+
+        /* Contenido de la Tarjeta */
+        .card-content {
+            padding: 25px;
+            flex-grow: 1; /* Permite que el contenido ocupe el espacio restante */
+        }
+
+        .card h2 {
+            color: #2E7D32;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eef2f0;
+            padding-bottom: 8px;
+        }
+
+        .card.colacion h2 {
+            color: #E65100;
+        }
+
+        .kcal-tag {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .card.colacion .kcal-tag {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+
+        h3 {
+            font-size: 1rem;
+            color: #555;
+            margin: 12px 0 6px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* Sección de Resumen Total */
+        .summary-box {
+            background-color: #e8f5e9;
+            border: 2px dashed #4CAF50;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .summary-box h2 {
+            color: #2E7D32;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .total-kcal {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2E7D32;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .summary-box p {
+            font-size: 1.1rem;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+
+        /* Responsivo */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            .total-kcal {
+                font-size: 2.5rem;
+            }
+            .card-image-container {
+                height: 150px; /* Reducir altura de imagen en móviles */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Plan Nutricional Diario Visual</h1>
+            <p>Una guía práctica y deliciosa con imágenes de referencia para tu alimentación</p>
+        </header>
+
+        <main class="menu-grid">
+
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="omelette.png" alt="Omelete de espinaca">
+                </div>
+                <div class="card-content">
+                    <h2>Almuerzo <span class="kcal-tag">270 kcal</span></h2>
+                    <p><strong>Platillo:</strong> Omelete con espinaca y huevo + licuado de fresa</p>
+                    
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>2 huevos</li>
+                        <li>1 taza de espinaca fresca</li>
+                        <li>1 cucharadita de aceite</li>
+                        <li>Sal y pimienta al gusto</li>
+                        <li>1 taza de fresas</li>
+                        <li>1 taza de leche descremada o agua</li>
+                    </ul>
+
+                    <h3>Receta Resumida</h3>
+                    <ol>
+                        <li>Bate los huevos, agrega la espinaca, sal y pimienta. Cocina en sartén con el aceite 3 o 4 minutos por lado.</li>
+                        <li>Licúa las fresas con la leche o agua, sirve sin azúcar.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="Arroz.png" alt="Ensalada de atún con aguacate y arroz integral">
+                </div>
+                <div class="card-content">
+                    <h2>Comida <span class="kcal-tag">360 kcal</span></h2>
+                    <p><strong>Platillo:</strong> Atún, aguacate, arroz integral + agua de limón con chía</p>
+                    
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>½ taza de arroz integral cocido</li>
+                        <li>1 lata de atún en agua (escurrido)</li>
+                        <li>½ aguacate</li>
+                        <li>Jugo de 1 limón</li>
+                        <li>Sal al gusto</li>
+                        <li>1½ tazas de agua</li>
+                        <li>1 cucharadita de chía</li>
+                    </ul>
+
+                    <h3>Receta Resumida</h3>
+                    <ol>
+                        <li>Mezcla el arroz con el atún, agrega el aguacate picado, limón y sal.</li>
+                        <li>Mezcla el agua con el limón y la chía; deja reposar 10 minutos antes de tomar.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="pantostado.png" alt="Pan tostado con aguacate y huevo">
+                </div>
+                <div class="card-content">
+                    <h2>Cena <span class="kcal-tag">280 kcal</span></h2>
+                    <p><strong>Platillo:</strong> Pan integral tostado con aguacate, huevo y jitomate + té de limón</p>
+                    
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>2 rebanadas de pan integral</li>
+                        <li>½ aguacate</li>
+                        <li>1 huevo cocido</li>
+                        <li>1 jitomate pequeño</li>
+                        <li>Sal al gusto</li>
+                        <li>1 taza de té natural</li>
+                        <li>Jugo de limón</li>
+                    </ul>
+
+                    <h3>Receta Resumida</h3>
+                    <ol>
+                        <li>Tosta el pan, unta el aguacate, coloca el huevo rebanado y el jitomate en rodajas. Sazona.</li>
+                        <li>Hierve el zacate de té limón y listo.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card colacion">
+                <div class="card-image-container">
+                    <img src="yogurt.png" alt="Yogur natural con plátano y fresas">
+                </div>
+                <div class="card-content">
+                    <h2>1ra Colación <span class="kcal-tag">130 kcal</span></h2>
+                    <p><strong>Platillo:</strong> Yogurth con fruta (plátano y fresa)</p>
+                    
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>½ taza de yogur natural sin azúcar</li>
+                        <li>½ plátano</li>
+                        <li>4 o 5 fresas</li>
+                    </ul>
+
+                    <h3>Receta Resumida</h3>
+                    <ol>
+                        <li>Sirve el yogur y coloca encima la fruta picada en trozos.</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section class="card colacion">
+                <div class="card-image-container">
+                    <img src="chamoy.png" alt="Mangonada con chamoy natural">
+                </div>
+                <div class="card-content">
+                    <h2>2da Colación <span class="kcal-tag">95 kcal</span></h2>
+                    <p><strong>Platillo:</strong> Mangonada con chamoy natural</p>
+                    
+                    <h3>Ingredientes</h3>
+                    <ul>
+                        <li>1 taza de mango en cubos o licuado (natural, sin azúcar)</li>
+                        <li>1 cucharadita de chamoy natural sin azúcar añadida</li>
+                        <li>Un poco de chile en polvo opcional</li>
+                    </ul>
+
+                    <h3>Receta Resumida</h3>
+                    <ol>
+                        <li>Coloca el mango en un vaso, agrega el chamoy encima y mezcla ligeramente.</li>
+                    </ol>
+                </div>
+            </section>
+
+        </main>
+
+        <section class="summary-box">
+            <h2>Resumen Total del Día</h2>
+            <span class="total-kcal">1,135 kcal</span>
+            <p>Este menú está distribuido estratégicamente, por lo que es muy recomendable para llevar una dieta balanceada sin descuidar el sabor.</p>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 - Menú Saludable Diario Visual. Desarrollado con HTML y CSS.</p>
+        </footer>
+    </div>
+    <p>Revisa nuestro<a href="https://www.tusitioweb.com/documentos/menu-saludable" target="_blank">Menú saludable</a></p>
+
+
+</body>
+</html>
+
